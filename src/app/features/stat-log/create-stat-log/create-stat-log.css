@@ -1,0 +1,79 @@
+.label-cell {
+  width: 30%;
+  vertical-align: top;
+  text-align: right;
+  padding: 6px 8px;
+}
+
+.value-cell {
+  width: 65%;
+  text-align: left;
+  padding: 6px 8px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.loading-indicator {
+  text-align: center;
+}
+
+.feedback-area {
+  min-height: 40px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.errorLabel {
+  color: #d9534f;
+  font-weight: bold;
+  padding: 6px;
+}
+
+.warningLabel {
+  color: #e6a817;
+  font-weight: bold;
+  padding: 6px;
+}
+
+.field-error {
+  color: #d9534f;
+  font-size: 0.85em;
+  margin-top: 2px;
+}
+
+.mslcModalFooter {
+  text-align: left !important;
+}
+
+.myControls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.BoldMe {
+  font-weight: bold;
+}
+
+.datefield {
+  width: 100px;
+}
+
+.form-control {
+  display: block;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+textarea.form-control,
+textarea {
+  resize: vertical;
+}
