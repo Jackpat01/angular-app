@@ -19,15 +19,15 @@ export class StatLogConfigurationService {
   }
 
   canSendStatLogEmail(user: ARUMProxy_User | null): Observable<boolean> {
-    return this.api.post('/statLogConfig/canSendStatLogEmail', user as unknown as Record<string, unknown>);
+    return this.api.post('/statLogConfig/canSendStatLogEmail', { user });
   }
 
   canCreateStatLog(roles: ARUMRole[]): Observable<boolean> {
-    return this.api.post('/statLogConfig/canCreateStatLog', roles as unknown as Record<string, unknown>);
+    return this.api.post('/statLogConfig/canCreateStatLog', { roles });
   }
 
   canHide(roles: ARUMRole[]): Observable<boolean> {
-    return this.api.post('/statLogConfig/canHide', roles as unknown as Record<string, unknown>);
+    return this.api.post('/statLogConfig/canHide', { roles });
   }
 
   get eventIDForNA(): Observable<number> {
