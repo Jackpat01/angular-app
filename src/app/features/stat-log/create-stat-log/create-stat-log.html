@@ -1,0 +1,225 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h3 id="createStatLogLabel">
+      {{ isEditMode() ? 'Edit Stat Log' : 'Create New Stat Log' }}
+    </h3>
+    <button type="button" class="close" aria-label="Close" (click)="onClose()">&times;</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="modal-body loading-state">
+      <div class="loading-indicator" aria-live="polite" aria-busy="true">
+        <img src="/Images/loading.gif" alt="Loading" width="32" height="32" />
+      </div>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSave()" id="frmCreateStatLog" enctype="multipart/form-data">
+      <div class="modal-body">
+        <table style="width: 100%;">
+          <tr>
+            @if (providerPrimaryIdentifierType) {
+              <td class="label-cell">{{ providerPrimaryIdentifierType }}:</td>
+            } @else {
+              <td class="label-cell">MCAID:</td>
+            }
+            <td class="value-cell">{{ providerPrimaryIentifier }}</td>
+          </tr>
+
+          <tr>
+            <td class="label-cell">Provider Name:</td>
+            <td class="value-cell">{{ providerName }}</td>
+          </tr>
+
+          @if (providerTypes.length !== 1) {
+            <tr>
+              <td class="label-cell">
+                <label for="providerType">Provider Type:</label>
+              </td>
+              <td class="value-cell">
+                <select
+                  id="providerType"
+                  formControlName="providerType"
+                  class="form-control"
+                  style="width: 300px;"
+                  aria-label="Provider Type"
+                >
+                  <option [value]="null">Select Provider Type</option>
+                  @for (pt of providerTypes; track pt.provType1) {
+                    <option [value]="pt.provType1">{{ pt.name }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+
+          <tr>
+            <td class="label-cell">
+              <label for="auditType">{{ auditTypeLabel() }}:</label>
+            </td>
+            <td class="value-cell">
+              <select
+                id="auditType"
+                formControlName="auditType"
+                class="form-control"
+                style="width: 300px;"
+                [attr.aria-label]="auditTypeLabel()"
+              >
+                <option [value]="null">Select {{ auditTypeLabel() }}</option>
+                @for (at of auditTypes; track at.auditType) {
+                  <option [value]="at.auditType">{{ at.name }}</option>
+                }
+              </select>
+              @if (form.get('auditType')?.invalid && form.get('auditType')?.touched) {
+                <div class="field-error">{{ auditTypeLabel() }} is required.</div>
+              }
+            </td>
+          </tr>
+
+          <tr>
+            <td class="label-cell">
+              <label for="txtNotes">Notes:</label>
+            </td>
+            <td class="value-cell">
+              <textarea
+                id="txtNotes"
+                formControlName="notes"
+                rows="5"
+                maxlength="1000"
+                aria-label="Notes"
+                style="width: 95% !important;"
+              ></textarea>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="label-cell">
+              <label for="txtBeginDate">Begin Date:</label>
+            </td>
+            <td class="value-cell">
+              <input
+                id="txtBeginDate"
+                type="text"
+                formControlName="beginDate"
+                class="datefield"
+                placeholder="MM/dd/yyyy"
+                style="width: 100px;"
+                aria-label="Begin Date"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td class="label-cell">
+              <label for="txtEndDate">End Date:</label>
+            </td>
+            <td class="value-cell">
+              <input
+                id="txtEndDate"
+                type="text"
+                formControlName="endDate"
+                class="datefield"
+                placeholder="MM/dd/yyyy"
+                style="width: 100px;"
+                aria-label="End Date"
+              />
+            </td>
+          </tr>
+
+          @if (!hideDueDateField) {
+            <tr>
+              <td class="label-cell">
+                <label for="txtDueDate">Due Date:</label>
+              </td>
+              <td class="value-cell">
+                <input
+                  id="txtDueDate"
+                  type="text"
+                  formControlName="dueDate"
+                  class="datefield"
+                  placeholder="MM/dd/yyyy"
+                  style="width: 100px;"
+                  aria-label="Due Date"
+                />
+              </td>
+            </tr>
+          }
+        </table>
+      </div>
+
+      <div class="feedback-area">
+        @if (errorMessage()) {
+          <div class="errorLabel" role="alert">{{ errorMessage() }}</div>
+        }
+        @if (warnings().length) {
+          <div class="warningLabel" role="alert">
+            @for (w of warnings(); track w) {
+              <div>{{ w }}</div>
+            }
+          </div>
+        }
+        @if (isSaving()) {
+          <div class="loading-indicator" aria-live="polite">
+            <img src="/Images/loading.gif" alt="Saving..." width="32" height="32" />
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer mslcModalFooter">
+        <div class="myControls">
+          @if (showSaveWithWarnings()) {
+            <button
+              id="btnSaveWithWarnings"
+              type="button"
+              class="btn btn-success BoldMe"
+              [disabled]="isSaving()"
+              (click)="onSaveWithWarnings()"
+            >
+              Save with Warnings
+            </button>
+          }
+
+          @if (isEditMode() && canHide) {
+            @if (isActive) {
+              <button
+                type="button"
+                class="btn btn-danger BoldMe"
+                [disabled]="isSaving()"
+                (click)="onDeactivate()"
+              >
+                Hide Stat Log
+              </button>
+            } @else {
+              <button
+                id="btnActivate"
+                type="button"
+                class="btn btn-success BoldMe"
+                [disabled]="isSaving()"
+                (click)="onActivate()"
+              >
+                Show Stat Log
+              </button>
+            }
+          }
+
+          <button
+            id="btnClose"
+            type="button"
+            class="btn btn-basic BoldMe"
+            (click)="onClose()"
+          >
+            Close
+          </button>
+
+          <button
+            id="btnSave"
+            type="submit"
+            class="btn btn-success BoldMe"
+            [disabled]="isSaving() || form.invalid"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  }
+</div>
