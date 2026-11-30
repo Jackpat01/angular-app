@@ -151,7 +151,7 @@
                     class="btn btn-success BoldMe"
                     [class.disabled]="readOnly()"
                     [disabled]="readOnly()"
-                    (click)="openStatLogViaProvider()">
+                    (click)="openCreateStatLogModal()">
                     Create New Stat Log
                   </button>
                 </div>
@@ -167,7 +167,7 @@
                     class="btn btn-success BoldMe"
                     [class.disabled]="readOnly()"
                     [disabled]="readOnly()"
-                    (click)="openStatLogViaCostReport()"
+                    (click)="openEditStatLogModal()"
                   >
                     Edit Selected Stat Log
                   </button>
@@ -391,18 +391,18 @@
               <tr>
                 @if (readOnly()) {
                   <td style="width: 80%">
-                    <select
+<!--                    <select
                       id="ddlInteractiveEvents"
                       [formControl]="interactiveEventControl"
                       aria-label="Select an event"
                       style="width: 100%; margin: 0;"
                     >
-                      <option [ngValue]="null" disabled>-- Select an event to Add --</option>
+                      <option [ngValue]="null" disabled>&#45;&#45; Select an event to Add &#45;&#45;</option>
 
                       @for (event of myInteractiveEvents(); track event.value) {
                         <option [ngValue]="event.value">{{ event.text }}</option>
                       }
-                    </select></td>
+                    </select>--></td>
                 } @else {
                   <td style="width: 80%"><select
                     id="ddlInteractiveEvents"

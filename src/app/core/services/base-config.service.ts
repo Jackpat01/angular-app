@@ -32,7 +32,7 @@ export abstract class BaseConfigService<C> {
     }
     await firstValueFrom(this.configLoaded$.pipe(
       skip(1),
-      filter(loaded => loaded === true)
+      filter(loaded => loaded)
     ));
   }
 

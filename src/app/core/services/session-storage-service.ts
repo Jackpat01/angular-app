@@ -7,6 +7,7 @@ import {ARUMProxy_User} from '../models/ARUMProxy_User';
 import {Classification} from '../models/Classification';
 import {ARUMRole} from '../models/ARUMRole';
 import {PortalConfigService} from './portal-config';
+import {ARUMUserProviders} from '../models/ARUMUserProviders';
 
 @Injectable({
   providedIn: 'root',
@@ -75,6 +76,27 @@ export class SessionStorageService {
     );
   }
 
+  get providerId(): number {
+    const rawData = this.getItem<string>('downloadProviderID');
+    const parsed = Number.parseInt(rawData ?? '0', 10);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  getUserIsLinkedToProviderWithRole(roleName: string | null): boolean {
+    const user = this.ARUMUser;
+    const activeProviderId = this.providerId;
+    const normalizedTargetRole = roleName?.trim().toUpperCase();
+
+    if (!user?.providers || !normalizedTargetRole || activeProviderId == null) {
+      return false;
+    }
+    return user.providers.some(
+      (provider) =>
+        provider.providerUserRole?.trim().toUpperCase() === normalizedTargetRole &&
+        provider.providerId === activeProviderId
+    );
+  }
+
   get isState(): boolean {
     return this.getUserHasRole('STATE');
   }
@@ -85,6 +107,41 @@ export class SessionStorageService {
 
   get isICF(): boolean {
     return this.getSimplifiedType(this.classification)?.toLowerCase() === 'icf';
+  }
+
+  get isFacility(): boolean {
+    return this.getUserHasRole("FACILITY") || this.getUserIsLinkedToProviderWithRole("FACILITY");
+
+  }
+
+
+  get isProviderConsultant(): boolean {
+    return this.getUserHasRole("PROVIDER CONSULTANT") || this.isFacility;
+  }
+
+  get currentRoleName(): string {
+    return this.currentRole?.roleName ?? "No Provider Selected"
+  }
+
+  get selectedProviderID(): number {
+    const rawData = this.getItem<string>('selectedProviderID');
+    const parsed = Number.parseInt(rawData ?? '0', 10);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  get currentRole(): ARUMRole | null | undefined {
+    const arumUser: ARUMProxy_User | null = this.ARUMUser;
+    let arumUserProviders: ARUMUserProviders | null | undefined;
+    if (arumUser == null) {
+      arumUserProviders = null;
+    } else {
+      let providers: ARUMUserProviders[] = arumUser.providers;
+      arumUserProviders = providers != null ? providers.find((c => c.providerId == this.selectedProviderID && c.providerUserRole != '')) : null;
+    }
+
+    let selectedProvider: ARUMUserProviders | null | undefined = arumUserProviders;
+    return selectedProvider == null ? null : this.ARUMUser?.roles.find((r => r.roleName == selectedProvider.providerUserRole));
+
   }
 
   get classification(): Classification | null {
