@@ -7,11 +7,9 @@ import {
 } from '@angular/core';
 import {
   FormBuilder,
-  FormGroup,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { finalize } from 'rxjs/operators';
 import { CreateStatLogService } from './create-stat-log.service';
@@ -26,7 +24,7 @@ import {
 
 @Component({
   selector: 'ohfi-create-stat-log',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './create-stat-log.html',
   styleUrl: './create-stat-log.css',
 })
@@ -49,19 +47,16 @@ export class CreateStatLogComponent implements OnInit {
     () => this.portalConfigService.getAuditTypeReplacementName()
   );
 
-  protected form!: FormGroup;
+  protected form = this.fb.group({
+    providerType: [null as string | null],
+    auditType: [null as string | null, Validators.required],
+    notes: ['', Validators.maxLength(1000)],
+    beginDate: [''],
+    endDate: [''],
+    dueDate: [''],
+  });
 
-  ngOnInit(): void {
-    this.form = this.fb.group({
-      providerType: [null as string | null],
-      auditType: [null as string | null, Validators.required],
-      notes: ['', Validators.maxLength(1000)],
-      beginDate: [''],
-      endDate: [''],
-      dueDate: [''],
-    });
-
-    this.createStatLogService
+  ngOnInit(): void {    this.createStatLogService
       .loadViewModel(this.data.sARUMProviderID, this.data.sCostReportID)
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
@@ -102,8 +97,8 @@ export class CreateStatLogComponent implements OnInit {
     return this.viewModel()?.providerPrimaryIdentifierType ?? null;
   }
 
-  protected get providerPrimaryIentifier(): string {
-    return this.viewModel()?.providerPrimaryIentifier ?? '';
+  protected get providerPrimaryIdentifier(): string {
+    return this.viewModel()?.providerPrimaryIdentifier ?? '';
   }
 
   protected get providerName(): string {

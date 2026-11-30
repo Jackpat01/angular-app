@@ -13,137 +13,114 @@
       </div>
     </div>
   } @else {
-    <form [formGroup]="form" (ngSubmit)="onSave()" id="frmCreateStatLog" enctype="multipart/form-data">
+    <form [formGroup]="form" (ngSubmit)="onSave()" id="frmCreateStatLog">
       <div class="modal-body">
-        <table style="width: 100%;">
-          <tr>
-            @if (providerPrimaryIdentifierType) {
-              <td class="label-cell">{{ providerPrimaryIdentifierType }}:</td>
-            } @else {
-              <td class="label-cell">MCAID:</td>
-            }
-            <td class="value-cell">{{ providerPrimaryIentifier }}</td>
-          </tr>
+        <div class="form-row">
+          <span class="form-label">{{ providerPrimaryIdentifierType ?? 'MCAID' }}:</span>
+          <span class="form-value">{{ providerPrimaryIdentifier }}</span>
+        </div>
 
-          <tr>
-            <td class="label-cell">Provider Name:</td>
-            <td class="value-cell">{{ providerName }}</td>
-          </tr>
+        <div class="form-row">
+          <span class="form-label">Provider Name:</span>
+          <span class="form-value">{{ providerName }}</span>
+        </div>
 
-          @if (providerTypes.length !== 1) {
-            <tr>
-              <td class="label-cell">
-                <label for="providerType">Provider Type:</label>
-              </td>
-              <td class="value-cell">
-                <select
-                  id="providerType"
-                  formControlName="providerType"
-                  class="form-control"
-                  style="width: 300px;"
-                  aria-label="Provider Type"
-                >
-                  <option [value]="null">Select Provider Type</option>
-                  @for (pt of providerTypes; track pt.provType1) {
-                    <option [value]="pt.provType1">{{ pt.name }}</option>
-                  }
-                </select>
-              </td>
-            </tr>
-          }
-
-          <tr>
-            <td class="label-cell">
-              <label for="auditType">{{ auditTypeLabel() }}:</label>
-            </td>
-            <td class="value-cell">
+        @if (providerTypes.length !== 1) {
+          <div class="form-row">
+            <label class="form-label" for="providerType">Provider Type:</label>
+            <div class="form-value">
               <select
-                id="auditType"
-                formControlName="auditType"
-                class="form-control"
-                style="width: 300px;"
-                [attr.aria-label]="auditTypeLabel()"
+                id="providerType"
+                formControlName="providerType"
+                class="form-control field-select"
+                aria-label="Provider Type"
               >
-                <option [value]="null">Select {{ auditTypeLabel() }}</option>
-                @for (at of auditTypes; track at.auditType) {
-                  <option [value]="at.auditType">{{ at.name }}</option>
+                <option [value]="null">Select Provider Type</option>
+                @for (pt of providerTypes; track pt.provType1) {
+                  <option [value]="pt.provType1">{{ pt.name }}</option>
                 }
               </select>
-              @if (form.get('auditType')?.invalid && form.get('auditType')?.touched) {
-                <div class="field-error">{{ auditTypeLabel() }} is required.</div>
+            </div>
+          </div>
+        }
+
+        <div class="form-row">
+          <label class="form-label" for="auditType">{{ auditTypeLabel() }}:</label>
+          <div class="form-value">
+            <select
+              id="auditType"
+              formControlName="auditType"
+              class="form-control field-select"
+              [attr.aria-label]="auditTypeLabel()"
+            >
+              <option [value]="null">Select {{ auditTypeLabel() }}</option>
+              @for (at of auditTypes; track at.auditType) {
+                <option [value]="at.auditType">{{ at.name }}</option>
               }
-            </td>
-          </tr>
+            </select>
+            @if (form.get('auditType')?.invalid && form.get('auditType')?.touched) {
+              <div class="field-error">{{ auditTypeLabel() }} is required.</div>
+            }
+          </div>
+        </div>
 
-          <tr>
-            <td class="label-cell">
-              <label for="txtNotes">Notes:</label>
-            </td>
-            <td class="value-cell">
-              <textarea
-                id="txtNotes"
-                formControlName="notes"
-                rows="5"
-                maxlength="1000"
-                aria-label="Notes"
-                style="width: 95% !important;"
-              ></textarea>
-            </td>
-          </tr>
+        <div class="form-row">
+          <label class="form-label" for="txtNotes">Notes:</label>
+          <div class="form-value">
+            <textarea
+              id="txtNotes"
+              formControlName="notes"
+              class="field-notes"
+              rows="5"
+              maxlength="1000"
+              aria-label="Notes"
+            ></textarea>
+          </div>
+        </div>
 
-          <tr>
-            <td class="label-cell">
-              <label for="txtBeginDate">Begin Date:</label>
-            </td>
-            <td class="value-cell">
+        <div class="form-row">
+          <label class="form-label" for="txtBeginDate">Begin Date:</label>
+          <div class="form-value">
+            <input
+              id="txtBeginDate"
+              type="text"
+              formControlName="beginDate"
+              class="datefield"
+              placeholder="MM/dd/yyyy"
+              aria-label="Begin Date"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="txtEndDate">End Date:</label>
+          <div class="form-value">
+            <input
+              id="txtEndDate"
+              type="text"
+              formControlName="endDate"
+              class="datefield"
+              placeholder="MM/dd/yyyy"
+              aria-label="End Date"
+            />
+          </div>
+        </div>
+
+        @if (!hideDueDateField) {
+          <div class="form-row">
+            <label class="form-label" for="txtDueDate">Due Date:</label>
+            <div class="form-value">
               <input
-                id="txtBeginDate"
+                id="txtDueDate"
                 type="text"
-                formControlName="beginDate"
+                formControlName="dueDate"
                 class="datefield"
                 placeholder="MM/dd/yyyy"
-                style="width: 100px;"
-                aria-label="Begin Date"
+                aria-label="Due Date"
               />
-            </td>
-          </tr>
-
-          <tr>
-            <td class="label-cell">
-              <label for="txtEndDate">End Date:</label>
-            </td>
-            <td class="value-cell">
-              <input
-                id="txtEndDate"
-                type="text"
-                formControlName="endDate"
-                class="datefield"
-                placeholder="MM/dd/yyyy"
-                style="width: 100px;"
-                aria-label="End Date"
-              />
-            </td>
-          </tr>
-
-          @if (!hideDueDateField) {
-            <tr>
-              <td class="label-cell">
-                <label for="txtDueDate">Due Date:</label>
-              </td>
-              <td class="value-cell">
-                <input
-                  id="txtDueDate"
-                  type="text"
-                  formControlName="dueDate"
-                  class="datefield"
-                  placeholder="MM/dd/yyyy"
-                  style="width: 100px;"
-                  aria-label="Due Date"
-                />
-              </td>
-            </tr>
-          }
-        </table>
+            </div>
+          </div>
+        }
       </div>
 
       <div class="feedback-area">

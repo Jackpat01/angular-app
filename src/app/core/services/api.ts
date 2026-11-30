@@ -22,7 +22,7 @@ export class ApiService {
       .pipe(catchError((error: HttpErrorResponse) => this.handleError(error)));
   }
 
-  post<T>(endpoint: string, body: Record<string, unknown>): Observable<T> {
+  post<T>(endpoint: string, body: object): Observable<T> {
     return this.http.post<T>(`${this.apiBaseUrl}${endpoint}`, body).pipe(
       catchError((error: HttpErrorResponse) => this.handleError(error))
     );

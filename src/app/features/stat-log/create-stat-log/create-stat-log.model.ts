@@ -13,7 +13,7 @@ export interface CreateStatLogViewModel {
   sARUMProviderID: string;
   sCostReportID: string | null;
   providerPrimaryIdentifierType: string | null;
-  providerPrimaryIentifier: string;
+  providerPrimaryIdentifier: string;
   providerName: string;
   providerTypes: ProviderTypeOption[];
   providerType: string | null;
