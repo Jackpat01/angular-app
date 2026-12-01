@@ -1,0 +1,26 @@
+.terms-page {
+  padding: 24px;
+}
+
+.terms-card {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.loading-container {
+  padding: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.terms-content {
+  padding: 16px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.actions {
+  padding-top: 24px;
+  display: flex;
+  justify-content: center;
+}

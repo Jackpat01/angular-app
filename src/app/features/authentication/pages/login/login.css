@@ -1,0 +1,89 @@
+.login-page {
+  padding-top: 16px;
+}
+
+.login-panel {
+  width: 500px;
+  margin: 0 auto;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  background: white;
+  position: relative;
+}
+
+.login-header {
+  padding: 18px 10px 10px;
+  background-color: #74c141;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  text-align: center;
+}
+
+.login-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+}
+
+.login-body {
+  padding: 24px 32px 60px;
+  position: relative;
+}
+
+.field-group {
+  width: 60%;
+  margin: 0 auto 16px auto;
+}
+
+.field-group label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.legacy-control {
+  width: 100%;
+  height: 34px;
+  padding: 6px 12px;
+
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+
+  font-size: 14px;
+
+  background: white;
+}
+
+.legacy-control:focus {
+  border-color: #66afe9;
+  outline: 0;
+
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 8%),
+    0 0 8px rgb(102 175 233 / 60%);
+}
+
+.action-container {
+  text-align: center;
+}
+
+.spinner-container {
+  margin-bottom: 12px;
+}
+
+.legacy-login-button {
+  background-color: #5cb85c !important;
+  color: white !important;
+}
+
+.help-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+.error-label {
+  color: #c9302c;
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 16px;
+}

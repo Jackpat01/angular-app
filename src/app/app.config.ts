@@ -1,18 +1,59 @@
-import {ApplicationConfig, provideBrowserGlobalErrorListeners} from '@angular/core';
-import {provideRouter} from '@angular/router';
-import {HTTP_INTERCEPTORS, provideHttpClient} from '@angular/common/http';
-import {routes} from './app.routes';
-import {AuthInterceptor} from './core/auth/auth.interceptor';
+
+import {
+  ApplicationConfig,
+  provideAppInitializer
+} from '@angular/core';
+
+import {
+  provideHttpClient,
+  withInterceptors
+} from '@angular/common/http';
+
+import {
+  provideRouter,
+  withComponentInputBinding
+} from '@angular/router';
+
+import {
+  provideAnimationsAsync
+} from '@angular/platform-browser/animations/async';
+
+import { routes } from './app.routes';
+
+/*
+import {
+  credentialsInterceptor
+} from './core/http/credentials.interceptor';
+
+import {
+  errorInterceptor
+} from './core/http/error.interceptor';
+*/
+
+import {
+  initializeAuthentication
+} from './core/auth/authentication.initializer';
+
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-    provideHttpClient(),
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptor,
-      multi: true,
-    }
+    provideRouter(
+      routes,
+      withComponentInputBinding()
+    ),
+
+    provideHttpClient(
+      withInterceptors([
+        // credentialsInterceptor,
+        // errorInterceptor
+      ])
+    ),
+
+    provideAnimationsAsync(),
+
+    provideAppInitializer(
+      initializeAuthentication
+    )
   ]
 };

@@ -1,0 +1,67 @@
+<header>
+
+  <div class="green-bar"></div>
+
+  <div class="header-content">
+
+    <a
+      routerLink="/"
+      class="logo-link">
+
+      <img
+        ngSrc="images/logo.png"
+        alt="MSLC Portal Logo" height="83" width="494"/>
+
+    </a>
+
+    @if (showIdentity()) {
+
+      <div class="identity">
+
+        <div>
+          {{ context().application }}
+        </div>
+
+        <div>
+          Email:
+          {{ context().username }}
+        </div>
+
+        @if (context().roleName) {
+
+          <div>
+            Provider Role:
+            {{ context().roleName }}
+          </div>
+
+        }
+
+        @if (context().providerType) {
+
+          <div>
+            {{ context().classificationTerm }}:
+            {{ context().providerType }}
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+    <button
+      mat-icon-button
+      type="button"
+      class="help-button"
+      aria-label="Need Help?"
+      (click)="help.emit()">
+
+      <mat-icon>
+        help
+      </mat-icon>
+
+    </button>
+
+  </div>
+
+</header>

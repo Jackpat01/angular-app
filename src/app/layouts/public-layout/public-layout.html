@@ -1,0 +1,20 @@
+<div class="shell">
+
+  <ohfi-header
+    [context]="shell.context()"
+    [showIdentity]="false"
+    (help)="openHelp()">
+  </ohfi-header>
+
+  <main>
+
+    <router-outlet />
+
+  </main>
+
+  <ohfi-footer
+    [messages]="shell.context().loginMessage"
+    [version]="shell.context().version">
+  </ohfi-footer>
+
+</div>

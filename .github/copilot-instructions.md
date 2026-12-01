@@ -12,3 +12,5 @@ Do not wait for the user to ask — commit and push are part of completing a tas
 ## Skills
 
 Follow the skills defined in `skills-lock.json` for all Angular work in this repository.
+
+Make sure to always use Signal Forms for all forms.

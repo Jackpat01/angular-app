@@ -1,0 +1,42 @@
+<footer>
+
+  <div class="footer-left">
+
+    @for (
+      message of messages();
+      track $index
+      ) {
+
+      <div class="login-message">
+        {{ message }}
+      </div>
+
+    }
+
+  </div>
+
+  <div class="footer-right">
+
+    <div>
+      Copyright © 2013–{{ currentYear }}
+      Myers and Stauffer LC.
+      All rights reserved.
+    </div>
+
+    <div>
+      Version: {{ version() }}
+    </div>
+
+    <a
+      href="https://myersandstauffer.com/accessibility/"
+      target="_blank"
+      rel="noopener">
+
+      Visit our accessibility
+      information and help page.
+
+    </a>
+
+  </div>
+
+</footer>

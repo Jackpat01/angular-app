@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>
+  Session Warning
+</h2>
+
+<mat-dialog-content>
+
+  Your session is about
+  to expire.
+
+  <br />
+  <br />
+
+  Time Remaining:
+
+  <strong>
+    {{ timeoutStore.secondsRemaining() }}
+  </strong>
+
+  seconds
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button
+    mat-button
+    color="warn"
+    (click)="logout()">
+
+    Log Out
+
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="continueSession()">
+
+    Continue Session
+
+  </button>
+
+</mat-dialog-actions>

@@ -1,0 +1,42 @@
+<section class="terms-page">
+
+  <mat-card class="terms-card">
+
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <mat-spinner
+          diameter="40">
+        </mat-spinner>
+
+      </div>
+
+    }
+    @else {
+
+      <div
+        class="terms-content"
+        [innerHTML]="termsHtml()">
+      </div>
+
+      <div class="actions">
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="button"
+          [disabled]="!canSubmit()"
+          (click)="acceptTerms()">
+
+          Accept Terms
+
+        </button>
+
+      </div>
+
+    }
+
+  </mat-card>
+
+</section>

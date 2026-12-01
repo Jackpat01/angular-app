@@ -1,0 +1,15 @@
+/* angular-overrides.css */
+
+router-outlet {
+  display: contents;
+}
+
+ohfi-root {
+  display: block;
+}
+
+ohfi-public-layout,
+ohfi-portal-layout,
+ohfi-project-layout {
+  display: block;
+}

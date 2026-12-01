@@ -1,0 +1,97 @@
+<section class="login-page">
+
+  <div class="login-panel">
+
+    <div class="login-header">
+
+      <div class="login-title">
+        {{ shell.context().application }} Login
+      </div>
+
+    </div>
+
+    <div class="login-body">
+
+      <div class="field-group">
+
+        <label for="email">
+          Email
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          class="legacy-control"
+          autocomplete="username"
+          [formField]="loginForm.email" />
+
+      </div>
+
+      <div class="field-group">
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          class="legacy-control"
+          autocomplete="current-password"
+          [formField]="loginForm.password" />
+
+      </div>
+
+      @if (errorMessage()) {
+
+        <div class="error-label">
+          {{ errorMessage() }}
+        </div>
+
+      }
+
+      <app-captcha />
+
+      <div class="action-container">
+
+        @if (loading()) {
+
+          <div class="spinner-container">
+
+            <mat-spinner
+              diameter="32">
+            </mat-spinner>
+
+          </div>
+
+        }
+
+        <button
+          mat-flat-button
+          class="legacy-login-button"
+          type="button"
+          (click)="submit()">
+
+          Login
+
+        </button>
+
+      </div>
+
+      <button
+        mat-icon-button
+        class="help-button"
+        type="button"
+        (click)="openHelp()">
+
+        <mat-icon>
+          help
+        </mat-icon>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
